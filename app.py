@@ -1,25 +1,28 @@
-
 import os
+import certifi
 import mysql.connector
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
-
 load_dotenv()
 
 app = Flask(__name__)
 
 
 # DATABASE CONNECTION
+
 def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
-        port=int(os.getenv("DB_PORT", 3306)),
+        port=int(os.getenv("DB_PORT", 4000)),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
-        ssl_disabled=False
+        ssl_ca=certifi.where(),
+        ssl_verify_cert=True
     )
+
+
 
 
 # CREATE DATABASE TABLES

@@ -1,6 +1,5 @@
-
-Flask
-mysql-connector-python
 Flask
 mysql-connector-python
 python-dotenv
+gunicorn
+certifi
