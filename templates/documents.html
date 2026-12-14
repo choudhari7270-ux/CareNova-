@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | CareNova</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <main class="main-content">
+        <section class="dashboard">
+
+            <h1>Document Management</h1>
+            <p>CareNova Hospital - Manage Hospital Documents</p>
+
+            <div class="panel">
+                <h2>Upload Document</h2>
+                <p>Upload and organize hospital documents in one place.</p>
+
+                <form action="/upload-document" method="POST"
+                      enctype="multipart/form-data">
+
+                    <label>Document Name</label>
+                    <input type="text" name="document_name"
+                           placeholder="Enter document name" required>
+
+                    <br><br>
+
+                    <label>Document Type</label>
+                    <select name="document_type" required>
+                        <option value="">Select Document Type</option>
+                        <option value="Admission Form">Admission Form</option>
+                        <option value="Prescription">Prescription</option>
+                        <option value="Lab Report">Lab Report</option>
+                        <option value="Discharge Summary">Discharge Summary</option>
+                        <option value="Medical Certificate">Medical Certificate</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <br><br>
+
+                    <label>Select File</label>
+                    <input type="file" name="document_file" required>
+
+                    <br><br>
+
+                    <button type="submit">Upload Document</button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+    <h2>Uploaded Documents</h2>
+
+    {% if uploaded_documents %}
+        <table>
+            <thead>
+                <tr>
+                <th>Document Name</th>
+                <th>Status</th>
+                 <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for document in uploaded_documents %}
+                <tr>
+                    <td>{{ document }}</td>
+<td>
+    <a href="{{ url_for('view_document', filename=document) }}"
+       target="_blank"
+       class="view-btn">
+        View
+    </a>
+</td>
+                    <td>Uploaded</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No documents uploaded yet.</p>
+    {% endif %}
+</div>
+            <footer>
+                © 2026 CareNova. Care Made Smarter. Health Made Simpler.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

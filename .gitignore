@@ -1,0 +1,16 @@
+# Private credentials
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Uploaded documents
+uploads/*
+!uploads/.gitkeep
+
+# Mac files
+.DS_Store

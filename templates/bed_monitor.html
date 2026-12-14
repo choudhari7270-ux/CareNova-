@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Ward Bed Monitor | CareNova</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Live Ward Bed Monitor</h1>
+    <p>CareNova Hospital - Bed Management</p>
+
+<div class="panel">
+    <h2>Assign Bed to Patient</h2>
+
+    <form action="/assign-bed" method="POST">
+
+        <label>Select Patient</label>
+        <select name="patient_id" required>
+            <option value="">Choose Patient</option>
+
+            {% for patient in patients %}
+                {% if not patient.bed_number %}
+                    <option value="{{ patient.patient_id }}">
+                        {{ patient.full_name }}
+                    </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Select Ward</label>
+        <select name="ward" required>
+            <option value="">Choose Ward</option>
+            <option value="Emergency Ward">Emergency Ward</option>
+            <option value="Private Ward">Private Ward</option>
+            <option value="General Ward">General Ward</option>
+        </select>
+
+        <br><br>
+
+        <label>Bed Number</label>
+        <input type="number" name="bed_number" placeholder="Example: 101" required>
+
+        <br><br>
+
+        <button type="submit">Assign Bed</button>
+
+    </form>
+</div>
+
+
+{% for ward, total in ward_beds.items() %}
+
+        {% if ward == "Emergency Ward" %}
+            {% set start = 101 %}
+        {% elif ward == "Private Ward" %}
+            {% set start = 201 %}
+        {% else %}
+            {% set start = 301 %}
+        {% endif %}
+
+        {% set ns = namespace(occupied=0) %}
+
+        {% set ns = namespace(occupied=0) %}
+
+{% for patient in patients %}
+   {% if patient.ward == ward and patient.bed_number and patient.bed_number|int >= start and patient.bed_number|int < start + total %}
+        {% set ns.occupied = ns.occupied + 1 %}
+    {% endif %}
+{% endfor %}
+        <div class="panel">
+            <h2>{{ ward }}</h2>
+
+            <p>
+                Total Beds: {{ total }} |
+                Occupied: {{ ns.occupied }} |
+                Available: {{ total - ns.occupied }}
+            </p>
+
+            <div class="bed-grid">
+
+                {% for number in range(start, start + total) %}
+
+                    {% set bed_patient = namespace(value=None) %}
+
+                    {% for patient in patients %}
+                        {% if patient.ward == ward and patient.bed_number|string == number|string %}
+                            {% set bed_patient.value = patient %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if bed_patient.value %}
+                        <div class="bed-card occupied">
+                            <h3>Bed {{ number }}</h3>
+                            <p>{{ bed_patient.value.full_name }}</p>
+                            <span>Occupied</span>
+                        </div>
+                    {% else %}
+                        <div class="bed-card available">
+                            <h3>Bed {{ number }}</h3>
+                            <p>Ready</p>
+                            <span>Available</span>
+                        </div>
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

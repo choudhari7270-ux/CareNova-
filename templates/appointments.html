@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNova | Appointments</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>CareNova</h2>
+                <a href="/" class="primary-btn">Back to Dashboard</a>
+            </header>
+
+            <section class="dashboard">
+                <div class="welcome">
+                    <div>
+                        <p>CARENOVA</p>
+                        <h1>Appointments</h1>
+                        <span>Manage patient appointments.</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+    <div class="panel-heading">
+        <h3>Appointment Records</h3>
+        <a href="/add-appointment" class="primary-btn">
+            + Add Appointment
+        </a>
+    </div>
+
+                    {% if appointments %}
+<table>
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.patient_name }}</td>
+            <td>{{ appointment.doctor_name }}</td>
+            <td>{{ appointment.appointment_date }}</td>
+            <td>{{ appointment.appointment_time }}</td>
+            <td>{{ appointment.reason }}</td>
+            <td>
+    <input type="checkbox">
+    Completed
+</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<p>No appointments have been added yet.</p>
+{% endif %}
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNova | All Patients</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .patients-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .patients-table th,
+        .patients-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8e3f5;
+        }
+
+        .patients-table th {
+            color: #7564ad;
+            background: #f5f1ff;
+        }
+
+        .patients-table td {
+            color: #45415b;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">💗</div>
+
+        <nav>
+            <a href="/" title="Dashboard">
+                <i data-lucide="layout-dashboard"></i>
+            </a>
+            <a href="#" title="Activity">
+                <i data-lucide="activity"></i>
+            </a>
+            <a class="active" href="/all-patients" title="All Patients">
+                <i data-lucide="users"></i>
+            </a>
+            <a href="#" title="Medicines">
+                <i data-lucide="pill"></i>
+            </a>
+            <a href="#" title="Calendar">
+                <i data-lucide="calendar-days"></i>
+            </a>
+            <a href="#" title="Beds">
+                <i data-lucide="bed"></i>
+            </a>
+            <a href="#" title="Reports">
+                <i data-lucide="file-text"></i>
+            </a>
+            <a href="#" title="Settings">
+                <i data-lucide="settings"></i>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>All Patients</h2>
+                <p>Patient Records Directory</p>
+            </div>
+
+            <a href="/add-patient" class="primary-btn">+ Add Patient</a>
+        </header>
+
+        <section class="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <p>CARENOVA PATIENT MANAGEMENT</p>
+                    <h1>All Patients</h1>
+                    <span>View registered patient records.</span>
+                </div>
+            </div>
+
+            <section class="panel updates-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Patient Directory</h3>
+                        <p>{{ patients|length }} registered records</p>
+                    </div>
+                    <i data-lucide="users"></i>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient Name</th>
+                                <th>Gender</th>
+                                <th>Admission</th>
+                                <th>Ward</th>
+                                <th>Bed</th>
+                                <th>Doctor</th>
+                                <th>Consent</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for patient in patients %}
+                            <tr>
+                                <td>{{ patient.patient_id }}</td>
+                                <td>{{ patient.full_name }}</td>
+                                <td>{{ patient.gender }}</td>
+                                <td>{{ patient.admission_date }}</td>
+                                <td>{{ patient.ward }}</td>
+                                <td>{{ patient.bed_number or '-' }}</td>
+                                <td>{{ patient.doctor or '-' }}</td>
+                                <td>
+                                    {{ 'Recorded' if patient.consent_recorded else 'Pending' }}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="8">No patient records found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

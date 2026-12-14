@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNova | Add Patient</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #f3f0ff, #dce5ff);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #292943;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(255,255,255,0.88);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(90,70,160,0.10);
+        }
+
+        .top {
+            margin-bottom: 30px;
+        }
+
+        .top a {
+            color: #7658d8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .top p {
+            color: #8068d5;
+            margin-top: 22px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #85859b;
+            font-size: 14px;
+        }
+
+        .form-section {
+            margin-top: 28px;
+        }
+
+        h3 {
+            margin-bottom: 18px;
+            color: #6550b5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .field input,
+        .field select {
+            padding: 13px;
+            border: 1px solid #e1dcf5;
+            border-radius: 11px;
+            background: #fbfaff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #8065df;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .consent {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #66667b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save {
+            background: #795bdc;
+            color: white;
+        }
+
+        .cancel {
+            background: #efecfa;
+            color: #6550b5;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #85859b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <a href="/">← Back to Dashboard</a>
+        <p>CARENOVA PATIENT MANAGEMENT</p>
+        <h1>Add New Patient</h1>
+        <div class="subtitle">
+            Create a patient profile and admission record.
+        </div>
+    </div>
+
+    <form action="/add-patient" method="POST">
+
+        <div class="form-section">
+            <h3>Personal Information</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name"
+                           placeholder="Enter patient name" required>
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth" required>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="field full">
+                    <label>Address</label>
+                    <input type="text" name="address"
+                           placeholder="Enter address">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Admission Information</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Admission Date</label>
+                    <input type="date" name="admission_date" required>
+                </div>
+
+                <div class="field">
+                    <label>Ward</label>
+                    <select name="ward" required>
+                        <option value="">Select ward</option>
+                        <option>General Ward</option>
+                        <option>Emergency Ward</option>
+                        <option>Private Ward</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+    <label>Bed Number</label>
+    <input type="text" name="bed_number"
+           value=""
+           placeholder="Assign later from Bed Monitor"
+           readonly>
+</div>
+                <div class="field">
+                    <label>Assigned Doctor</label>
+                    <input type="text" name="doctor"
+                           placeholder="Doctor's name">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="consent">
+            <label>
+                <input type="checkbox" name="consent_recorded">
+                Patient consent status has been verified by authorised staff.
+            </label>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="save">Save Patient</button>
+            <a href="/">
+                <button type="button" class="cancel">Cancel</button>
+            </a>
+        </div>
+
+        <p class="note">
+            Demo project: use fictional patient information only.
+            Consent must be verified and recorded by authorised staff.
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

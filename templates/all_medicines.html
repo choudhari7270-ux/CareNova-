@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Medicines</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .medicine-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(100,70,150,0.12);
+        }
+
+        h2 {
+            color: #8062b5;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 850px;
+        }
+
+        th {
+            background: #eee7fa;
+            color: #59447b;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #eee8f6;
+            color: #51446b;
+        }
+
+        tr:hover {
+            background: #faf8ff;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #9b7bd0;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .empty-message {
+            color: #8062b5;
+            padding: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="medicine-container">
+
+    <h2>💊 All Medicines</h2>
+
+    <a href="/add-medicine" class="add-btn">+ Add Medicine</a>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Medicine Name</th>
+                    <th>Category</th>
+                    <th>Manufacturer</th>
+                    <th>Batch Number</th>
+                    <th>Expiry Date</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for medicine in medicines %}
+                <tr>
+                    <td>{{ medicine.medicine_id }}</td>
+                    <td>{{ medicine.medicine_name }}</td>
+                    <td>{{ medicine.category or '-' }}</td>
+                    <td>{{ medicine.manufacturer or '-' }}</td>
+                    <td>{{ medicine.batch_number or '-' }}</td>
+                    <td>{{ medicine.expiry_date or '-' }}</td>
+                    <td>{{ medicine.quantity }}</td>
+                    <td>₹{{ medicine.price }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        No medicines added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

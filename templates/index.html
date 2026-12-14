@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNova | Patient Care Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+     <div class="logo">
+    <img src="{{ url_for('static', filename='images/carenova-logo.png') }}" alt="CareNova Logo">
+</div>
+
+       
+<nav>
+    <a class="active" href="/">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="/all-patients">
+        <i data-lucide="users"></i>
+        <span>Patients</span>
+    </a>
+
+    <a href="/all-medicines">
+        <i data-lucide="pill"></i>
+        <span>Medicines</span>
+    </a>
+
+    <a href="/appointments">
+        <i data-lucide="calendar-days"></i>
+        <span>Appointments</span>
+    </a>
+
+    <a href="/bed-monitor">
+        <i data-lucide="bed"></i>
+        <span>Bed Monitor</span>
+    </a>
+
+    <a href="/documents">
+        <i data-lucide="file-text"></i>
+        <span>Documents</span>
+    </a>
+
+</nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="search-box">
+                <input type="text" placeholder="Search patients...">
+                <button aria-label="Search"><i data-lucide="search"></i></button>
+            </div>
+
+            <div class="top-actions">
+                <i data-lucide="maximize"></i>
+                <i data-lucide="mail"></i>
+                <i data-lucide="bell"></i>
+                <div class="profile">CN</div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <p>WELCOME TO CARENOVA</p>
+            <h1>Compassionate Care.<br>Smarter Healthcare.</h1>
+            <span>Bringing patient care, medical services and hospital management together.</span>
+            <a href="/all-patients" class="primary-btn">Explore Patients</a>
+        </div>
+    </section>
+
+            <div class="welcome">
+                <div>
+                    <p>WELCOME TO CARENOVA</p>
+                    <h1>Patient Care Dashboard</h1>
+                    <span>Manage patient care with clarity and confidence.</span>
+                </div>
+                <a href="/add-patient" class="primary-btn">+ Add Patient</a>
+            </div>
+
+           
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i data-lucide="users"></i>
+        </div>
+        <p>Total Patients</p>
+        <h2>{{ total_patients }}</h2>
+        <span>Registered patients</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i data-lucide="user-plus"></i>
+        </div>
+        <p>New Admissions</p>
+        <h2>{{ new_admissions }}</h2>
+        <span>Last 7 days</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i data-lucide="pill"></i>
+        </div>
+        <p>Medicine Records</p>
+        <h2>{{ total_medicines }}</h2>
+        <span>Registered medicines</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i data-lucide="bed"></i>
+        </div>
+        <p>Available Beds</p>
+        <h2>{{ available_beds }}</h2>
+        <span>Across all wards</span>
+    </div>
+
+</div>
+
+<!-- Live Ward Bed Monitor -->
+<section class="panel bed-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Live Ward Bed Monitor</h3>
+            <p>All hospital wards</p>
+        </div>
+
+        <a href="/bed-monitor" class="view-btn">
+            Open Bed Monitor
+        </a>
+    </div>
+
+</section>
+
+            <footer>
+                © 2026 CareNova. Care Made Smarter. Health Made Simpler.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Medicine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .medicine-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(100, 70, 150, 0.12);
+        }
+
+        .medicine-container h2 {
+            color: #8062b5;
+            margin-bottom: 25px;
+        }
+
+        .medicine-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .medicine-grid input,
+        .medicine-grid select,
+        .medicine-grid textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #d8c9ee;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .medicine-grid label {
+            color: #51446b;
+            font-weight: 600;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .save-btn {
+            background: #9b7bd0;
+            color: white;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .save-btn:hover {
+            background: #8062b5;
+        }
+
+        @media(max-width: 600px) {
+            .medicine-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="medicine-container">
+    <h2>💊 Add New Medicine</h2>
+
+    <form method="POST" action="/add-medicine">
+        <div class="medicine-grid">
+
+            <div>
+                <label>Medicine Name *</label>
+                <input type="text" name="medicine_name" required>
+            </div>
+
+            <div>
+                <label>Category</label>
+                <input type="text" name="category">
+            </div>
+
+            <div>
+                <label>Manufacturer</label>
+                <input type="text" name="manufacturer">
+            </div>
+
+            <div>
+                <label>Batch Number</label>
+                <input type="text" name="batch_number">
+            </div>
+
+            <div>
+                <label>Manufacturing Date</label>
+                <input type="date" name="manufacturing_date">
+            </div>
+
+            <div>
+                <label>Expiry Date</label>
+                <input type="date" name="expiry_date">
+            </div>
+
+            <div>
+                <label>Quantity *</label>
+                <input type="number" name="quantity" min="0" required>
+            </div>
+
+            <div>
+                <label>Price *</label>
+                <input type="number" name="price" min="0" step="0.01" required>
+            </div>
+
+            <div class="full-width">
+                <label>Description</label>
+                <textarea name="description" rows="3"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Medicine
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

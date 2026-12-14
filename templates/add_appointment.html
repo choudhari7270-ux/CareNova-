@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareNova | Add Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="app-container">
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>CareNova</h2>
+                <a href="/appointments" class="primary-btn">
+                    Back to Appointments
+                </a>
+            </header>
+
+            <section class="dashboard">
+                <div class="welcome">
+                    <div>
+                        <p>CARENOVA</p>
+                        <h1>Book Appointment</h1>
+                        <span>Enter the appointment details below.</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Appointment Details</h3>
+
+                    <form method="POST" action="/add-appointment">
+
+                        <p>Patient Name</p>
+                        <input type="text" name="patient_name"
+                               placeholder="Enter patient name" required>
+
+                        <p>Doctor Name</p>
+                        <input type="text" name="doctor_name"
+                               placeholder="Enter doctor name" required>
+
+                        <p>Appointment Date</p>
+                        <input type="date" name="appointment_date" required>
+
+                        <p>Appointment Time</p>
+                        <input type="time" name="appointment_time" required>
+
+                        <p>Reason for Visit</p>
+                        <textarea name="reason"
+                                  placeholder="Enter reason for appointment"></textarea>
+
+                        <br><br>
+
+                        <button type="submit" class="primary-btn">
+                            Save Appointment
+                        </button>
+
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
